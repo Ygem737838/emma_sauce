@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sauces Maison & Frais</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== ÉCRAN 1 : ACCUEIL / CATALOGUE ==================== -->
+    <section id="screen-home" class="screen active" aria-label="Catalogue des sauces">
+      <header class="topbar">
+        <div class="location-box">
+          <span class="location-label">Livrer à</span>
+          <button id="btn-zone" class="location-btn" type="button">
+            <span id="current-zone">Yamoussoukro — Habitat</span>
+            <span class="chev">▾</span>
+          </button>
+        </div>
+
+        <button id="btn-open-cart-top" class="cart-pill" type="button" aria-label="Ouvrir le panier">
+          <span>Panier</span>
+          <span id="cart-badge-top" class="badge-count">0</span>
+        </button>
+      </header>
+
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Rechercher (arachide, poisson, bœuf, tripes...)"
+          autocomplete="off"
+        />
+      </div>
+
+      <nav id="category-filters" class="chips-row" aria-label="Catégories de sauces">
+        <button class="chip active" data-category="all" type="button">Tout</button>
+        <button class="chip" data-category="arachide" type="button">Arachide</button>
+        <button class="chip" data-category="graine" type="button">Graine</button>
+        <button class="chip" data-category="tomate" type="button">Tomate</button>
+        <button class="chip" data-category="feuilles" type="button">Feuilles & Gombo</button>
+      </nav>
+
+      <div class="promo-banner">
+        <div class="promo-content">
+          <span class="promo-tag">CUISINÉ MAISON</span>
+          <h2>Choisis ta sauce et ta durée</h2>
+          <p>1, 2, 3 ou 4 jours selon ton besoin • À chauffer ou congeler.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>Sauces disponibles</h3>
+        <span id="sauces-count" class="muted">0 sauce</span>
+      </div>
+
+      <div id="sauces-grid" class="sauces-grid"></div>
+    </section>
+
+    <!-- ==================== ÉCRAN 2 : DÉTAIL D'UNE SAUCE ==================== -->
+    <section id="screen-detail" class="screen" aria-label="Détail de la sauce">
+      <div class="detail-hero">
+        <img id="detail-img" src="" alt="Aperçu de la sauce" />
+        <button id="btn-back-home" class="icon-float left" type="button" aria-label="Retour">←</button>
+        <button id="btn-detail-cart" class="icon-float right" type="button" aria-label="Voir le panier">
+          🛒 <span id="cart-badge-detail" class="mini-count">0</span>
+        </button>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-meta">
+          <span id="detail-category-label" class="tag-pill">Sauce maison</span>
+          <span id="detail-spice" class="muted">Piment moyen</span>
+        </div>
+
+        <h1 id="detail-title" class="detail-title">Nom de la sauce</h1>
+        <p id="detail-desc" class="detail-desc">Description de la sauce et conservation.</p>
+
+        <div class="conservation-box">
+          <strong>Conservation simple :</strong> Garde au frais et chauffe ta part chaque jour, ou mets le reste au congélateur selon la durée choisie.
+        </div>
+
+        <div class="option-group">
+          <label class="option-label">Niveau de piment</label>
+          <div id="spice-options" class="option-pills">
+            <button class="opt-pill active" data-spice="Piment doux" type="button">Piment doux</button>
+            <button class="opt-pill" data-spice="Piment moyen" type="button">Piment moyen</button>
+            <button class="opt-pill" data-spice="Bien relevé" type="button">Bien relevé</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label class="option-label">Nombre de jours</label>
+          <div id="days-options" class="option-pills">
+            <button class="opt-pill" data-days="1" type="button">1 jour</button>
+            <button class="opt-pill" data-days="2" type="button">2 jours</button>
+            <button class="opt-pill active" data-days="3" type="button">3 jours</button>
+            <button class="opt-pill" data-days="4" type="button">4 jours</button>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <span class="option-label">Quantité</span>
+          <div class="stepper">
+            <button id="btn-qty-minus" class="stepper-btn" type="button">−</button>
+            <span id="detail-qty" class="stepper-val">1</span>
+            <button id="btn-qty-plus" class="stepper-btn" type="button">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-footer">
+        <button id="btn-add-to-cart" class="primary-btn full" type="button">
+          Ajouter • <span id="detail-total-price">0 FCFA</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 3 : PANIER & COMMANDE WHATSAPP ==================== -->
+    <section id="screen-cart" class="screen" aria-label="Mon panier">
+      <header class="sub-header">
+        <button id="btn-cart-back" class="back-link" type="button">← Retour</button>
+        <h2>Mon panier</h2>
+        <button id="btn-clear-cart" class="danger-link" type="button">Vider</button>
+      </header>
+
+      <div id="cart-items-list" class="cart-list"></div>
+
+      <div class="form-card">
+        <h3>Infos de livraison</h3>
+        <div class="field">
+          <label for="customer-name">Ton prénom / nom</label>
+          <input id="customer-name" type="text" placeholder="Ex. : Kouassi" />
+        </div>
+        <div class="field">
+          <label for="customer-zone">Quartier / Point de repère</label>
+          <input id="customer-zone" type="text" placeholder="Ex. : 220 Logements, près de la pharmacie" />
+        </div>
+        <div class="field">
+          <label for="customer-note">Précision (optionnel)</label>
+          <input id="customer-note" type="text" placeholder="Ex. : Livrer après 18h" />
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Mode de paiement</h3>
+        <div id="payment-options" class="payment-grid">
+          <button class="pay-card active" data-payment="Wave" type="button">Wave</button>
+          <button class="pay-card" data-payment="Orange Money" type="button">Orange Money</button>
+          <button class="pay-card" data-payment="Cash à la livraison" type="button">Cash livraison</button>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>Sous-total</span>
+          <strong id="cart-subtotal">0 FCFA</strong>
+        </div>
+        <div class="summary-row">
+          <span>Livraison</span>
+          <strong id="cart-delivery">1 000 FCFA</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <strong id="cart-total">1 000 FCFA</strong>
+        </div>
+
+        <button id="btn-send-whatsapp" class="whatsapp-btn" type="button">
+          Commander sur WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 4 : RECHERCHE DÉDIÉE ==================== -->
+    <section id="screen-search" class="screen" aria-label="Recherche de sauces">
+      <header class="sub-header">
+        <h2>Recherche</h2>
+        <span class="muted">Sauces maison</span>
+      </header>
+
+      <div class="search-wrap" style="padding-top: 12px;">
+        <input
+          id="dedicated-search-input"
+          class="search-input"
+          type="search"
+          placeholder="Ex. : arachide, poisson, bœuf, tripes..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="section-head">
+        <h3>Suggestions rapides</h3>
+      </div>
+
+      <div id="search-quick-tags" class="chips-row">
+        <button class="chip" data-query="Arachide" type="button">Arachide</button>
+        <button class="chip" data-query="Graine" type="button">Graine</button>
+        <button class="chip" data-query="Tomate" type="button">Tomate</button>
+        <button class="chip" data-query="Poisson" type="button">Poisson</button>
+        <button class="chip" data-query="Bœuf" type="button">Bœuf</button>
+        <button class="chip" data-query="Tripes" type="button">Tripes</button>
+      </div>
+
+      <div class="section-head">
+        <h3>Résultats</h3>
+        <span id="search-results-count" class="muted">0 sauce</span>
+      </div>
+
+      <div id="search-results-grid" class="sauces-grid"></div>
+    </section>
+
+    <!-- ==================== ÉCRAN 5 : PROFIL ==================== -->
+    <section id="screen-profile" class="screen" aria-label="Mon profil">
+      <header class="sub-header">
+        <h2>Mon Profil</h2>
+        <span class="tag-pill">Client</span>
+      </header>
+
+      <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-info">
+          <h3 id="profile-display-name">Yeboua emmanuela</h3>
+          <p class="muted">Yamoussoukro — Habitat</p>
+          <p class="muted">+225 0768285923</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Mes préférences</h3>
+        <div class="profile-row">
+          <span>Zone favorite</span>
+          <strong>Yamoussoukro — Habitat</strong>
+        </div>
+        <div class="profile-row">
+          <span>Paiement favori</span>
+          <strong>Wave</strong>
+        </div>
+        <div class="profile-row">
+          <span>Piment par défaut</span>
+          <strong>Moyen</strong>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Conservation</h3>
+        <p class="muted" style="line-height: 1.5;">
+          Tes sauces sont préparées fraîches selon le nombre de jours choisi. Garde au frais et réchauffe ta part au fur et à mesure, ou congèle si besoin.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== BARRE DE NAVIGATION BAS (4 ICÔNES) ==================== -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-target="screen-home" type="button">
+        <span class="nav-ico">🏠</span>
+        <span class="nav-txt">Accueil</span>
+      </button>
+      <button class="nav-item" data-target="screen-search" type="button">
+        <span class="nav-ico">🔎</span>
+        <span class="nav-txt">Recherche</span>
+      </button>
+      <button class="nav-item" data-target="screen-cart" type="button">
+        <span class="nav-ico">🛍️</span>
+        <span class="nav-txt">Panier (<span id="cart-badge-nav">0</span>)</span>
+      </button>
+      <button class="nav-item" data-target="screen-profile" type="button">
+        <span class="nav-ico">👤</span>
+        <span class="nav-txt">Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
